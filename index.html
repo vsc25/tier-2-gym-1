@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Iron Forge Gym Patna — Patna's #1 strength gym. 500+ members, certified trainers, premium equipment. Join from ₹999/month.">
+<title>Iron Forge Gym Patna | Forge Your Strength</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+<style>
+/* ============================================================
+   IRON FORGE GYM — PRD Design System
+   Skeuomorphism + Glassmorphism + Neumorphism
+   ============================================================ */
+:root {
+  --primary:       #E63946;
+  --primary-dark:  #B02535;
+  --primary-glow:  rgba(230,57,70,0.35);
+  --accent:        #FF6B35;
+  --accent-glow:   rgba(255,107,53,0.30);
+  --bg-dark:       #0F0F1A;
+  --bg-deeper:     #080810;
+  --bg-steel:      #16162A;
+  --text-main:     #F4F4F8;
+  --text-muted:    #8888A8;
+  --border-glass:  rgba(255,255,255,0.10);
+  --border-steel:  rgba(255,255,255,0.06);
+  --font-display:  'Oswald', sans-serif;
+  --font-ui:       'Poppins', sans-serif;
+  --font-body:     'Nunito', sans-serif;
+  --metal-gradient:linear-gradient(145deg,#2e2e3e 0%,#1a1a28 40%,#252535 70%,#1d1d2e 100%);
+  --metal-border:  rgba(255,255,255,0.12);
+  --metal-inner:   inset 0 1px 0 rgba(255,255,255,0.08),inset 0 -1px 0 rgba(0,0,0,0.4);
+  --neu-bg:        #1A1A2A;
+  --neu-light:     #252535;
+  --neu-dark:      #0F0F1A;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg-dark);color:var(--text-main);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:var(--font-ui);border:none}
+ul{list-style:none}
+
+/* ── TYPOGRAPHY ── */
+.display-xl{font-family:var(--font-display);font-size:clamp(56px,8vw,96px);font-weight:700;text-transform:uppercase;line-height:0.95;letter-spacing:0.02em}
+.display-lg{font-family:var(--font-display);font-size:clamp(40px,6vw,72px);font-weight:700;text-transform:uppercase;letter-spacing:0.02em}
+.display-md{font-family:var(--font-display);font-size:clamp(32px,4vw,52px);font-weight:600;text-transform:uppercase}
+.display-sm{font-family:var(--font-display);font-size:clamp(24px,3vw,36px);font-weight:600}
+.text-red{color:var(--primary)}.text-orange{color:var(--accent)}.text-muted{color:var(--text-muted)}
+.label{font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase}
+
+/* ── LAYOUT ── */
+.section{padding:100px 0}
+.section-dark{background:var(--bg-dark)}
+.section-deeper{background:var(--bg-deeper)}
+.section-steel{background:var(--bg-steel)}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section-header{text-align:center;margin-bottom:64px}
+.section-header p{color:var(--text-muted);max-width:600px;margin:16px auto 0;font-size:17px}
+.eyebrow{display:inline-block;padding:6px 18px;background:rgba(230,57,70,0.15);border:1px solid var(--primary);border-radius:9999px;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--primary);margin-bottom:20px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+
+/* ── GLASSMORPHISM ── */
+.glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border-glass);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.40)}
+.glass-red{background:rgba(230,57,70,0.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(230,57,70,0.25);border-radius:16px}
+
+/* ── SKEUOMORPHISM — Metal Cards ── */
+.skeu-card{background:var(--metal-gradient);border:1px solid var(--metal-border);border-radius:16px;box-shadow:var(--metal-inner),0 8px 28px rgba(0,0,0,0.55);position:relative;overflow:hidden;transition:transform 0.3s ease,box-shadow 0.3s ease}
+.skeu-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 55%);pointer-events:none;border-radius:inherit;z-index:0}
+.skeu-card::after{content:'✦';position:absolute;top:10px;right:12px;font-size:6px;color:rgba(255,255,255,0.12);letter-spacing:5px;pointer-events:none;z-index:0}
+.skeu-card > *{position:relative;z-index:1}
+.skeu-card:hover{transform:translateY(-6px);box-shadow:var(--metal-inner),0 20px 50px rgba(230,57,70,0.22)}
+.skeu-pad{padding:32px}
+
+/* Plate ring icon */
+.plate-ring{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:50%;background:var(--metal-gradient);box-shadow:var(--metal-inner),0 4px 16px rgba(0,0,0,0.5);border:2px solid rgba(255,255,255,0.08);position:relative;flex-shrink:0}
+.plate-ring::after{content:'';width:22px;height:22px;border-radius:50%;background:#0A0A14;box-shadow:inset 0 2px 4px rgba(0,0,0,0.8)}
+
+/* ── NEUMORPHISM ── */
+.neu-btn{background:var(--neu-bg);box-shadow:6px 6px 14px var(--neu-dark),-4px -4px 10px var(--neu-light);border-radius:12px;border:none;padding:14px 28px;font-family:var(--font-ui);font-size:14px;font-weight:600;cursor:pointer;transition:box-shadow 0.3s ease;color:var(--text-main)}
+.neu-btn:hover{box-shadow:8px 8px 18px var(--neu-dark),-5px -5px 13px var(--neu-light)}
+.neu-btn:active{box-shadow:inset 4px 4px 10px var(--neu-dark),inset -3px -3px 8px var(--neu-light)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:12px;font-family:var(--font-ui);font-size:15px;font-weight:600;letter-spacing:0.04em;transition:all 0.3s ease;cursor:pointer;border:none;text-decoration:none;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 20px var(--primary-glow)}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 30px var(--primary-glow)}
+.btn-outline{background:transparent;color:var(--text-main);border:1.5px solid rgba(255,255,255,0.25)}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.btn-ghost:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+.btn-lg{padding:18px 42px;font-size:16px}
+.btn-sm{padding:10px 22px;font-size:13px}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:9999px;font-family:var(--font-ui);font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase}
+.badge-red{background:rgba(230,57,70,0.15);color:var(--primary);border:1px solid rgba(230,57,70,0.3)}
+.badge-orange{background:rgba(255,107,53,0.15);color:var(--accent);border:1px solid rgba(255,107,53,0.3)}
+.badge-steel{background:rgba(255,255,255,0.05);color:var(--text-muted);border:1px solid rgba(255,255,255,0.1)}
+
+/* ── NAVBAR — Glassmorphism pill ── */
+#navbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:900;width:calc(100% - 40px);max-width:1200px;transition:top 0.3s ease}
+#navbar.scrolled{top:10px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(15,15,26,0.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border-glass);border-radius:9999px;box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);transition:background 0.3s ease}
+#navbar.scrolled .nav-inner{background:rgba(8,8,16,0.92)}
+.nav-logo{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:0.06em;color:var(--text-main);flex-shrink:0}
+.nav-logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+.nav-links a{font-family:var(--font-ui);font-size:13px;font-weight:500;color:rgba(244,244,248,0.65);padding:8px 14px;border-radius:9999px;transition:all 0.25s ease;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--text-main);background:rgba(255,255,255,0.08)}
+.nav-links a.active{color:var(--primary)}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-login{display:flex;align-items:center;gap:7px;padding:9px 20px;border-radius:9999px;border:1.5px solid rgba(230,57,70,0.5);color:var(--primary);font-family:var(--font-ui);font-size:13px;font-weight:600;transition:all 0.22s ease}
+.nav-login:hover{background:rgba(230,57,70,0.12);border-color:var(--primary);transform:translateY(-1px)}
+
+/* ── HAMBURGER ── */
+.burger{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  width:42px;height:42px;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:10px;gap:5px;
+  cursor:pointer;
+  transition:background 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;
+  position:relative;overflow:hidden;
+}
+.burger::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(230,57,70,0),rgba(230,57,70,0));
+  transition:background 0.35s ease;border-radius:inherit;
+}
+.burger:hover{
+  background:rgba(230,57,70,0.12);
+  border-color:rgba(230,57,70,0.45);
+  box-shadow:0 0 16px rgba(230,57,70,0.20);
+}
+.burger.open{
+  background:rgba(230,57,70,0.18);
+  border-color:rgba(230,57,70,0.60);
+  box-shadow:0 0 22px rgba(230,57,70,0.35);
+}
+.burger span{
+  display:block;
+  height:2px;border-radius:2px;
+  background:var(--text-main);
+  transform-origin:center;
+  transition:
+    transform  0.42s cubic-bezier(0.23,1,0.32,1),
+    opacity    0.28s ease,
+    width      0.35s cubic-bezier(0.23,1,0.32,1),
+    background 0.28s ease;
+}
+.burger span:nth-child(1){width:20px}
+.burger span:nth-child(2){width:14px;margin-left:-6px;transition:transform 0.42s cubic-bezier(0.23,1,0.32,1),opacity 0.28s ease,width 0.35s cubic-bezier(0.23,1,0.32,1),background 0.28s ease,margin-left 0.35s ease}
+.burger span:nth-child(3){width:20px}
+/* Hover — middle bar expands */
+.burger:hover span:nth-child(2){width:20px;margin-left:0}
+/* Open — morph to glowing X */
+.burger.open span{background:#E63946}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);width:22px}
+.burger.open span:nth-child(2){opacity:0;width:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);width:22px}
+@keyframes burgerPop{0%{transform:scale(1)}40%{transform:scale(0.88)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.burger.open{animation:burgerPop 0.38s cubic-bezier(0.23,1,0.32,1)}
+
+/* ── DRAWER ── */
+.drawer-bg{position:fixed;inset:0;z-index:910;background:transparent;pointer-events:none;transition:background 0.38s ease,backdrop-filter 0.38s ease}
+.drawer-bg.open{background:rgba(0,0,0,0.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:all}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(320px,88vw);z-index:920;background:linear-gradient(160deg,#10101e,#181828);border-left:1px solid var(--border-steel);box-shadow:-10px 0 50px rgba(0,0,0,0.75);display:flex;flex-direction:column;transform:translateX(110%);transition:transform 0.42s cubic-bezier(0.23,1,0.32,1)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:22px;border-bottom:1px solid var(--border-steel)}
+.drawer-logo{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:0.07em}
+.drawer-logo span{color:var(--primary)}
+.drawer-x{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid var(--border-glass);color:var(--text-main);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.3s}
+.drawer-x:hover{background:rgba(230,57,70,0.18);transform:rotate(90deg)}
+.drawer-nav{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:3px}
+.drawer-nav a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:13px;font-family:var(--font-ui);font-size:14px;font-weight:500;color:rgba(244,244,248,0.60);border:1px solid transparent;transition:all 0.22s ease}
+.drawer-nav a .ni{width:38px;height:38px;border-radius:10px;flex-shrink:0;font-size:16px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;transition:background 0.22s}
+.drawer-nav a:hover{color:var(--text-main);background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.08)}
+.drawer-nav a:hover .ni{background:rgba(230,57,70,0.15)}
+.drawer-nav a.active{color:var(--primary);background:rgba(230,57,70,0.08);border-color:rgba(230,57,70,0.22)}
+.drawer-nav a.active .ni{background:rgba(230,57,70,0.18)}
+.drawer-foot{padding:18px 20px;border-top:1px solid var(--border-steel);display:flex;flex-direction:column;gap:10px}
+.drawer-join{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;font-family:var(--font-ui);font-size:13px;font-weight:600;box-shadow:0 4px 16px var(--primary-glow);transition:transform 0.2s,box-shadow 0.2s}
+.drawer-join:hover{transform:translateY(-2px);box-shadow:0 8px 26px var(--primary-glow)}
+.drawer-owner{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:11px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(244,244,248,0.38);font-family:var(--font-ui);font-size:12px;transition:all 0.22s}
+.drawer-owner:hover{background:rgba(230,57,70,0.10);border-color:rgba(230,57,70,0.28);color:var(--primary)}
+.drawer-note{text-align:center;font-size:11px;color:rgba(244,244,248,0.22);font-family:var(--font-ui)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--bg-deeper)}
+.hero-bg-wrap{position:absolute;top:-20%;left:0;right:0;bottom:-20%;z-index:0;will-change:transform}
+.hero-bg{width:100%;height:100%;background-image:url('assets/images/hero-bg.webp');background-size:cover;background-position:center 40%;background-repeat:no-repeat}
+.hero-overlay-1{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(4,4,12,0.82) 0%,rgba(4,4,12,0.60) 50%,rgba(4,4,12,0.40) 100%)}
+.hero-overlay-2{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 15% 80%,rgba(230,57,70,0.22) 0%,transparent 50%)}
+.hero-grid{position:absolute;inset:0;z-index:1;opacity:0.03;background-image:linear-gradient(rgba(244,244,248,0.5) 1px,transparent 1px),linear-gradient(90deg,rgba(244,244,248,0.5) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-scanlines{position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 3px,rgba(0,0,0,0.05) 3px,rgba(0,0,0,0.05) 4px)}
+.hero-content{position:relative;z-index:2;max-width:760px;padding-top:140px;padding-bottom:80px}
+.hero-title{margin-bottom:24px}
+.hero-title .stroke{display:block;color:var(--primary);-webkit-text-stroke:2px var(--primary);text-shadow:0 0 70px rgba(230,57,70,0.55)}
+.hero-sub{font-family:var(--font-ui);font-size:18px;color:rgba(244,244,248,0.65);max-width:540px;margin-bottom:36px;line-height:1.7}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-proof{display:flex;align-items:center;gap:16px;margin-top:52px;flex-wrap:wrap}
+.hero-avs{display:flex}
+.hero-av{width:36px;height:36px;border-radius:50%;background:var(--metal-gradient);border:2px solid var(--bg-deeper);display:flex;align-items:center;justify-content:center;font-size:15px}
+.hero-av+.hero-av{margin-left:-10px}
+.hero-proof-txt{font-family:var(--font-ui);font-size:14px;color:rgba(244,244,248,0.45)}
+.hero-proof-txt strong{color:var(--text-main)}
+
+/* Floating stats - right */
+.hero-stats{position:absolute;right:5%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:14px}
+.hero-stat{padding:22px 24px;border-radius:18px;text-align:center;min-width:130px;background:rgba(20,20,36,0.80);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border-glass);box-shadow:var(--metal-inner),0 8px 32px rgba(0,0,0,0.4)}
+.hero-stat-n{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--primary);line-height:1}
+.hero-stat-l{font-family:var(--font-ui);font-size:10px;color:var(--text-muted);letter-spacing:0.09em;text-transform:uppercase;margin-top:4px}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--bg-deeper);border-top:1px solid var(--border-steel);border-bottom:1px solid var(--border-steel);padding:28px 0}
+.trust-bar__inner{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:14px;padding:12px 36px}
+.trust-item__num{font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--primary);line-height:1}
+.trust-item__label{font-family:var(--font-ui);font-size:11px;font-weight:500;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;max-width:80px;line-height:1.4}
+.trust-divider{width:1px;height:44px;background:rgba(255,255,255,0.08)}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:0.4}
+.divider-steel{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent)}
+
+/* ── SCROLL TOP ── */
+#scroll-top{position:fixed;bottom:28px;left:24px;width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;border-radius:50%;color:#fff;font-size:18px;cursor:pointer;z-index:700;opacity:0;transform:translateY(8px);transition:all 0.3s ease;box-shadow:0 4px 16px var(--primary-glow);display:flex;align-items:center;justify-content:center}
+#scroll-top.visible{opacity:1;transform:translateY(0)}
+#scroll-top:hover{transform:translateY(-3px)}
+
+/* ── PAGE HERO (inner pages) ── */
+.page-hero{padding:160px 0 80px;background:var(--bg-deeper);position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,var(--primary-glow),transparent 70%);pointer-events:none}
+.breadcrumb{display:flex;align-items:center;gap:10px;font-family:var(--font-ui);font-size:13px;color:var(--text-muted);margin-bottom:24px}
+.breadcrumb a:hover{color:var(--primary)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg-deeper);border-top:1px solid var(--border-steel);padding:72px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+.footer-brand__logo{font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:0.04em;margin-bottom:16px}
+.footer-brand__logo span{color:var(--primary)}
+.footer-brand p{color:var(--text-muted);font-size:14px;line-height:1.7;max-width:280px}
+.footer-col h4{font-family:var(--font-ui);font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px}
+.footer-col li{margin-bottom:10px}
+.footer-col a{color:var(--text-muted);font-size:14px;transition:color 0.2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-social{display:flex;gap:12px;margin-top:24px}
+.social-btn{width:40px;height:40px;background:var(--metal-gradient);border:1px solid rgba(255,255,255,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px;cursor:pointer;transition:all 0.3s;box-shadow:var(--metal-inner)}
+.social-btn:hover{color:var(--primary);border-color:var(--primary)}
+.footer-bottom{border-top:1px solid var(--border-steel);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:var(--text-muted);font-size:13px}
+.footer-bottom a{color:var(--primary)}
+
+/* ── TABS ── */
+.page-tabs{display:flex;border-bottom:2px solid rgba(255,255,255,0.07);margin-bottom:48px;gap:4px}
+.page-tab{padding:13px 30px;font-family:var(--font-ui);font-size:14px;font-weight:600;color:rgba(244,244,248,0.42);cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.22s}
+.page-tab:hover:not(.active){color:rgba(244,244,248,0.75)}
+.page-tab.active{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.hero-stats{display:none}}
+@media(max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:880px){.nav-links{display:none}.burger{display:flex}.nav-login{display:none}}
+@media(max-width:768px){.section{padding:72px 0}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.trust-item{padding:10px 18px}.trust-divider{display:none}.footer-grid{grid-template-columns:1fr;gap:32px}.hero-content{padding-top:130px}.hero-sub{font-size:16px}}
+@media(max-width:480px){#navbar{width:calc(100% - 20px)}.container{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-aos]{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">IRON<span>FORGE</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="trainers.html">Trainers</a>
+      <a href="classes.html">Classes</a>
+      <a href="membership.html">Membership</a>
+      <a href="results.html">Results</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-right">
+      <a href="owner-login.html" class="nav-login">&#128274; Login</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- DRAWER BACKDROP -->
+<div class="drawer-bg" id="drawer-bg"></div>
+
+<!-- MOBILE DRAWER -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Navigation">
+  <div class="drawer-head">
+    <span class="drawer-logo">IRON<span>FORGE</span></span>
+    <button class="drawer-x" id="drawer-x" aria-label="Close">&#10005;</button>
+  </div>
+  <nav class="drawer-nav">
+    <a href="index.html" class="active"><span class="ni">🏠</span>Home</a>
+    <a href="about.html"><span class="ni">⚡</span>About Us</a>
+    <a href="trainers.html"><span class="ni">💪</span>Trainers</a>
+    <a href="classes.html"><span class="ni">🏋️</span>Classes</a>
+    <a href="membership.html"><span class="ni">🥇</span>Membership</a>
+    <a href="results.html"><span class="ni">🔥</span>Results</a>
+    <a href="contact.html"><span class="ni">📍</span>Contact</a>
+  </nav>
+  <div class="drawer-foot">
+    <a href="membership.html" class="drawer-join">&#128170; Join Iron Forge</a>
+    <a href="owner-login.html" class="drawer-owner">&#128274; Owner Login &mdash; Admin Panel</a>
+    <p class="drawer-note">5:00 AM &ndash; 10:00 PM &middot; Boring Road, Patna</p>
+  </div>
+</aside>
+
+<main>
+
+<!-- ══ HERO ═══════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-wrap" id="hero-bg-wrap">
+    <div class="hero-bg"></div>
+  </div>
+  <div class="hero-overlay-1"></div>
+  <div class="hero-overlay-2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scanlines"></div>
+
+  <!-- Floating stats (desktop) -->
+  <div class="hero-stats">
+    <div class="hero-stat" data-aos="fade-left" data-aos-delay="200">
+      <div class="hero-stat-n" data-count="500" data-suffix="+">500+</div>
+      <div class="hero-stat-l">Members</div>
+    </div>
+    <div class="hero-stat" data-aos="fade-left" data-aos-delay="350">
+      <div class="hero-stat-n">4.9 ★</div>
+      <div class="hero-stat-l">Google Rating</div>
+    </div>
+    <div class="hero-stat" data-aos="fade-left" data-aos-delay="500">
+      <div class="hero-stat-n">10K</div>
+      <div class="hero-stat-l">Sq.ft Floor</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div data-aos="fade-up" data-aos-delay="100">
+        <span class="eyebrow">⚡ Patna's #1 Strength Gym &middot; Est. 2018</span>
+      </div>
+      <h1 class="display-xl hero-title" data-aos="fade-up" data-aos-delay="200">
+        FORGE YOUR
+        <span class="stroke">STRENGTH.</span>
+      </h1>
+      <p class="hero-sub" data-aos="fade-up" data-aos-delay="300">
+        No excuses. No shortcuts. Just iron, discipline, and certified trainers who've built 500+ real transformations in Patna.
+      </p>
+      <div class="hero-cta" data-aos="fade-up" data-aos-delay="400">
+        <a href="membership.html" class="btn btn-primary btn-lg">Join Now &mdash; &#8377;999/mo &#8594;</a>
+        <a href="#" class="btn btn-outline btn-lg" onclick="document.getElementById('wbtn')&&document.getElementById('wbtn').click();return false">&#128172; Talk to FORGE AI</a>
+      </div>
+      <div class="hero-proof" data-aos="fade-up" data-aos-delay="500">
+        <div class="hero-avs">
+          <div class="hero-av">🧔</div>
+          <div class="hero-av">👩</div>
+          <div class="hero-av">🧑</div>
+          <div class="hero-av" style="background:linear-gradient(135deg,#E63946,#B02535);font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;color:#fff">+</div>
+        </div>
+        <p class="hero-proof-txt"><strong>500+ members</strong> already forging their best selves</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══════════════════════════════════════════════ -->
+<div class="trust-bar">
+  <div class="trust-bar__inner">
+    <div class="trust-item" data-aos="fade-up" data-aos-delay="0">
+      <div class="trust-item__num" data-count="500" data-suffix="+">500+</div>
+      <div class="trust-item__label">Active Members</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item" data-aos="fade-up" data-aos-delay="80">
+      <div class="trust-item__num" data-count="8">8</div>
+      <div class="trust-item__label">Years Strong</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item" data-aos="fade-up" data-aos-delay="160">
+      <div class="trust-item__num">4.9 &#9733;</div>
+      <div class="trust-item__label">Google Rating</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item" data-aos="fade-up" data-aos-delay="240">
+      <div class="trust-item__num" data-count="12">12</div>
+      <div class="trust-item__label">Certified Trainers</div>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item" data-aos="fade-up" data-aos-delay="320">
+      <div class="trust-item__num">10K sqft</div>
+      <div class="trust-item__label">Gym Floor</div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ══ WHY IRON FORGE ═════════════════════════════════════════ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">Why Iron Forge</span>
+      <h2 class="display-lg">Built for <span class="text-red">Real Results</span></h2>
+      <p>Everything you need to train hard, recover smart, and see results &mdash; under one roof in Patna.</p>
+    </div>
+    <div class="grid-3">
+      <div class="skeu-card skeu-pad" data-aos="fade-up" data-aos-delay="0">
+        <div class="plate-ring" style="margin-bottom:20px;font-size:22px">🏋️</div>
+        <h3 class="display-sm" style="margin-bottom:10px">Premium Equipment</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7">50+ commercial-grade machines &mdash; cable systems, free weights 2.5&ndash;100kg, Olympic bars, squat racks. All maintained weekly.</p>
+      </div>
+      <div class="skeu-card skeu-pad" data-aos="fade-up" data-aos-delay="120">
+        <div class="plate-ring" style="margin-bottom:20px;font-size:22px">🛡️</div>
+        <h3 class="display-sm" style="margin-bottom:10px">Certified Trainers</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7">ACE, NASM &amp; ISSA certified coaches. Every member gets a personalised programme on Day 1.</p>
+      </div>
+      <div class="skeu-card skeu-pad" data-aos="fade-up" data-aos-delay="240">
+        <div class="plate-ring" style="margin-bottom:20px;font-size:22px">🔥</div>
+        <h3 class="display-sm" style="margin-bottom:10px">500+ Transformations</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7">Documented before/after results. We track your progress every 4 weeks &mdash; numbers don't lie.</p>
+      </div>
+      <div class="skeu-card skeu-pad" data-aos="fade-up" data-aos-delay="0">
+        <div class="plate-ring" style="margin-bottom:20px;font-size:22px">🤖</div>
+        <h3 class="display-sm" style="margin-bottom:10px">FORGE AI &mdash; 24/7</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7">Chat in Hindi or English any time. Book trials, get diet tips, instant answers &mdash; even at midnight.</p>
+      </div>
+      <div class="skeu-card skeu-pad" data-aos="fade-up" data-aos-delay="120">
+        <div class="plate-ring" style="margin-bottom:20px;font-size:22px">⚡</div>
+        <h3 class="display-sm" style="margin-bottom:10px">6 Group Classes</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7">HIIT, Yoga, Zumba, CrossFit, Weight Training, Personal Training &mdash; 50+ sessions every week.</p>
+      </div>
+      <div class="skeu-card skeu-pad" data-aos="fade-up" data-aos-delay="240">
+        <div class="plate-ring" style="margin-bottom:20px;font-size:22px">⭐</div>
+        <h3 class="display-sm" style="margin-bottom:10px">&#8377;999 Gets You In</h3>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.7">Gym floor, lockers, and one group class per week &mdash; all from &#8377;999/month. Patna's best value.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-steel"></div>
+
+<!-- ══ PROGRAMMES ══════════════════════════════════════════════ -->
+<section class="section section-steel">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">Training Programmes</span>
+      <h2 class="display-lg">Find Your <span class="text-orange">Programme</span></h2>
+      <p>From fat loss to muscle gain &mdash; a tailored pathway for every goal.</p>
+    </div>
+    <div class="grid-3">
+      <div class="glass" style="overflow:hidden" data-aos="fade-up" data-aos-delay="0">
+        <div style="height:160px;background:linear-gradient(135deg,#1a0a0a,#2e1010);display:flex;align-items:center;justify-content:center;font-size:64px">🔥</div>
+        <div style="padding:28px">
+          <span class="badge badge-red" style="margin-bottom:12px">High Intensity</span>
+          <h3 class="display-sm" style="margin:10px 0 10px">Fat Loss &amp; HIIT</h3>
+          <p style="color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:18px">Burn maximum calories in minimum time. Evidence-based interval training with ACE certified coaches.</p>
+          <a href="classes.html" class="btn btn-ghost btn-sm">Explore &#8594;</a>
+        </div>
+      </div>
+      <div class="glass" style="overflow:hidden" data-aos="fade-up" data-aos-delay="120">
+        <div style="height:160px;background:linear-gradient(135deg,#0a1a0a,#102e10);display:flex;align-items:center;justify-content:center;font-size:64px">💪</div>
+        <div style="padding:28px">
+          <span class="badge badge-steel" style="margin-bottom:12px">Strength</span>
+          <h3 class="display-sm" style="margin:10px 0 10px">Muscle &amp; Strength</h3>
+          <p style="color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:18px">Progressive overload, hypertrophy programming, nutrition guidance. Build the body you've worked for.</p>
+          <a href="classes.html" class="btn btn-ghost btn-sm">Explore &#8594;</a>
+        </div>
+      </div>
+      <div class="glass" style="overflow:hidden" data-aos="fade-up" data-aos-delay="240">
+        <div style="height:160px;background:linear-gradient(135deg,#0a0a1a,#10102e);display:flex;align-items:center;justify-content:center;font-size:64px">🧘</div>
+        <div style="padding:28px">
+          <span class="badge badge-orange" style="margin-bottom:12px">Wellness</span>
+          <h3 class="display-sm" style="margin:10px 0 10px">Yoga &amp; Recovery</h3>
+          <p style="color:var(--text-muted);font-size:14px;line-height:1.7;margin-bottom:18px">Flexibility, mobility, stress relief. RYT 500 certified instructors in dedicated AC yoga studio.</p>
+          <a href="classes.html" class="btn btn-ghost btn-sm">Explore &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ GOOGLE REVIEWS ══════════════════════════════════════════ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="eyebrow">Member Reviews</span>
+      <h2 class="display-lg">500+ Members <span class="text-red">Can't Be Wrong</span></h2>
+    </div>
+    <div class="skeu-card skeu-pad" style="text-align:center;max-width:600px;margin:0 auto" data-aos="zoom-in">
+      <div style="font-size:28px;letter-spacing:4px;color:#FFD700;margin-bottom:10px">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="display-md text-red">4.9</div>
+      <p style="color:var(--text-muted);margin-top:10px">Based on 280+ Google Reviews</p>
+      <p style="color:rgba(244,244,248,0.22);font-size:12px;margin-top:16px;font-family:'Poppins',sans-serif">&#9881; Google Reviews widget (EmbedSocial / Elfsight) goes here</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══════════════════════════════════════════════ -->
+<section style="background:linear-gradient(135deg,#E63946 0%,#B02535 40%,#8B1A24 100%);padding:88px 0;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.02) 0,rgba(255,255,255,0.02) 2px,transparent 2px,transparent 8px)"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div data-aos="fade-up">
+      <span class="eyebrow" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.4)">Limited Spots This Month</span>
+      <h2 class="display-lg" style="color:#fff;margin:18px 0 14px">Start Your Free Trial Today</h2>
+      <p style="color:rgba(255,255,255,0.80);font-size:17px;max-width:520px;margin-bottom:28px;line-height:1.7">No commitment. No payment. Just show up and experience Iron Forge for yourself.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#" class="btn btn-lg" style="background:#fff;color:#E63946;font-weight:700" onclick="document.getElementById('wbtn')&&document.getElementById('wbtn').click();return false">&#128172; Book Free Trial with FORGE AI</a>
+        <a href="membership.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.5);color:#fff">View Plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand__logo">IRON<span>FORGE</span></div>
+        <p>Patna's premier strength &amp; fitness destination. Real equipment, certified trainers, proven results since 2018.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" aria-label="Instagram">In</a>
+          <a class="social-btn" href="#" aria-label="Facebook">Fb</a>
+          <a class="social-btn" href="#" aria-label="YouTube">Yt</a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="classes.html">Classes &amp; Timetable</a></li>
+        <li><a href="membership.html">Membership Plans</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Explore</h4><ul>
+        <li><a href="results.html">Transformations</a></li>
+        <li><a href="results.html?tab=gallery">Photo Gallery</a></li>
+        <li><a href="membership.html#bmi">BMI Calculator</a></li>
+        <li><a href="contact.html">Contact &amp; Location</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Visit Us</h4><ul>
+        <li style="color:rgba(244,244,248,0.55);font-size:14px;line-height:1.75">Plot 45, Boring Road,<br>Near Boring Canal,<br>Patna &mdash; 800001, Bihar</li>
+        <li style="margin-top:12px"><a href="tel:+919876543210" style="color:#E63946;font-weight:600">+91 98765 43210</a></li>
+        <li style="margin-top:8px"><a href="mailto:info@ironforge.in" style="color:rgba(244,244,248,0.40);font-size:13px">info@ironforge.in</a></li>
+      </ul>
+      <p style="margin-top:14px;font-size:12px;color:rgba(244,244,248,0.30)">Mon&ndash;Sun &middot; 5 AM &ndash; 10 PM</p></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Iron Forge Gym &middot; Built by <a href="https://crosscloudai.com" target="_blank">CrossCloudAI</a></p>
+      <p><a href="privacy.html">Privacy</a> &middot; <a href="sitemap.xml">Sitemap</a> &middot; <a href="owner-login.html" style="color:rgba(244,244,248,0.22);font-size:12px">Staff Login</a></p>
+    </div>
+  </div>
+</footer>
+
+<button id="scroll-top" aria-label="Scroll to top">&#8679;</button>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+'use strict';
+
+// AOS init
+AOS.init({duration:700,easing:'ease-out-cubic',once:true,offset:60});
+
+// Nav scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>60),{passive:true});
+
+// Hamburger drawer
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer'),dbg=document.getElementById('drawer-bg'),drawerX=document.getElementById('drawer-x');
+function openD(){drawer.classList.add('open');dbg.classList.add('open');burger.classList.add('open');burger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+function closeD(){drawer.classList.remove('open');dbg.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+burger.addEventListener('click',()=>drawer.classList.contains('open')?closeD():openD());
+drawerX.addEventListener('click',closeD);
+dbg.addEventListener('click',closeD);
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeD));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+
+// Parallax hero
+const bgWrap=document.getElementById('hero-bg-wrap');
+let ticking=false;
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{bgWrap.style.transform=`translateY(${window.scrollY*0.30}px)`;ticking=false});ticking=true}},{passive:true});
+
+// Scroll top
+const st=document.getElementById('scroll-top');
+window.addEventListener('scroll',()=>st.classList.toggle('visible',window.scrollY>300),{passive:true});
+st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// Count up
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const io=new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)return;
+    const t=parseInt(el.dataset.count),sfx=el.dataset.suffix||'',dur=1400,s=performance.now();
+    const tick=n=>{const p=Math.min((n-s)/dur,1);el.textContent=Math.floor(p*t).toLocaleString('en-IN')+sfx;p<1?requestAnimationFrame(tick):el.textContent=t.toLocaleString('en-IN')+sfx};
+    requestAnimationFrame(tick);io.unobserve(el);
+  },{threshold:0.5});
+  io.observe(el);
+});
+</script>
+
+<!-- FORGE AI WIDGET -->
+<script>
+(()=>{
+'use strict';
+const WA='919876543210';let lang='en',cap={on:false,step:0,data:{},type:''};
+const S={en:{ph:'Type a message…',greet:"💪 Hey! I'm <strong>FORGE AI</strong> — Iron Forge's AI assistant. How can I help?"},hi:{ph:'मैसेज टाइप करें…',greet:"💪 नमस्ते! मैं <strong>FORGE AI</strong> हूँ। मैं कैसे मदद करूँ?"}};
+const flows={
+  membership:()=>bot(lang==='hi'?'💳 Plans:<br><br>🥉 <b>Basic ₹999/mo</b> · Gym + Locker + 1 class/week<br>🥈 <b>Pro ₹1799/mo</b> · Unlimited classes + Diet<br>🥇 <b>Elite ₹2999/mo</b> · 2 PT/week + Body analysis'
+    :'💳 Membership Plans:<br><br>🥉 <b>Basic ₹999/mo</b> · Gym floor + Locker + 1 class/week<br>🥈 <b>Pro ₹1799/mo</b> · Unlimited classes + Diet<br>🥇 <b>Elite ₹2999/mo</b> · 2 PT sessions/week + Body analysis',
+    [{l:'🏃 Free Trial',v:'trial'},{l:'💳 View Plans',v:'goMember'},{l:'📞 Call Us',v:'call'}]),
+  trial:()=>{bot(lang==='hi'?"🎉 बढ़िया! आपका पूरा <b>नाम</b>?":"🎉 Let's book your free trial! Your <b>name</b>?");startCap('trial')},
+  classes:()=>bot(lang==='hi'?'📅 Classes:<br>🔥 HIIT · Mon/Wed/Fri · 6AM&7PM<br>🧘 Yoga · Tue/Thu/Sat · 7AM&6PM<br>💃 Zumba · Mon/Wed · 5:30PM<br>🥊 CrossFit · Tue/Thu/Sat · 6AM':'📅 Classes:<br>🔥 HIIT · Mon/Wed/Fri · 6AM & 7PM<br>🧘 Yoga · Tue/Thu/Sat · 7AM & 6PM<br>💃 Zumba · Mon/Wed · 5:30PM<br>🥊 CrossFit · Tue/Thu/Sat · 6AM',
+    [{l:'📅 Book Class',v:'trial'},{l:'💳 Join Now',v:'membership'}]),
+  location:()=>bot('📍 Plot 45, Boring Road, Near Boring Canal, Patna 800001<br>⏰ 5AM–10PM Daily · 🚗 Free Parking<br>📞 <a href="tel:+919876543210" style="color:#E63946">+91 98765 43210</a>',
+    [{l:'🏃 Book Visit',v:'trial'},{l:'💳 Join',v:'membership'}]),
+  call:()=>bot('📞 <a href="tel:+919876543210" style="color:#E63946;font-weight:700">+91 98765 43210</a><br><a href="https://wa.me/919876543210" style="color:#25D366" target="_blank">💬 WhatsApp ↗</a>'),
+  goMember:()=>{window.location.href='membership.html'}
+};
+const CP={en:{name:"Full name?",phone:"WhatsApp number? 📱",goal:"Fitness goal?\n1 Weight Loss 2 Muscle Gain\n3 Stamina 4 General",timing:"Preferred time?\n🌅 Morning 5-9am ☀ Afternoon 🌆 Evening 4-10pm"},
+  hi:{name:"पूरा नाम?",phone:"WhatsApp नंबर? 📱",goal:"Goal?\n1 वजन कम 2 Muscle\n3 Stamina 4 General",timing:"Time?\n🌅 सुबह ☀ दोपहर 🌆 शाम"}};
+const CS=['name','phone','goal','timing'];
+function startCap(t){cap={on:true,step:0,data:{},type:t};setTimeout(()=>bot(CP[lang][CS[0]]),400)}
+function nextCap(v){cap.data[CS[cap.step]]=v;cap.step++;if(cap.step<CS.length)setTimeout(()=>bot(CP[lang][CS[cap.step]]),400);else{cap.on=false;submitLead()}}
+function submitLead(){
+  const n=cap.data.name||'';
+  bot(lang==='hi'?`✅ <b>${esc(n)}</b> जी! WhatsApp पर contact होगा। 💪`:`✅ Got it, <b>${esc(n)}</b>! Our team will WhatsApp you today. 💪`);
+  const m=`Iron Forge Lead\nName:${cap.data.name}\nPhone:${cap.data.phone}\nGoal:${cap.data.goal}\nTiming:${cap.data.timing}\nType:${cap.type}`;
+  setTimeout(()=>window.open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`,'_blank'),1400);
+  if(window.fetch){const fd=new FormData();Object.entries(cap.data).forEach(([k,v])=>fd.append(k,v));fd.append('interest_type',cap.type);fd.append('language',lang);fd.append('source','widget');fd.append('honeypot','');fetch('backend/save_lead.php',{method:'POST',body:fd}).catch(()=>{})}
+}
+function routeText(t){const tx=t.toLowerCase();
+  if(/member|join|plan|fee|price|cost/.test(tx))return flows.membership();
+  if(/trial|free|try|visit/.test(tx))return flows.trial();
+  if(/class|time|hiit|yoga|zumba|crossfit/.test(tx))return flows.classes();
+  if(/where|location|address|reach|hour|open/.test(tx))return flows.location();
+  if(/call|phone|number|whatsapp/.test(tx))return flows.call();
+  if(/hi|hello|hey|namaste/.test(tx)){bot(lang==='hi'?'😊 नमस्ते!':'😊 Hey! How can I help?',[{l:'💳 Membership',v:'membership'},{l:'🏃 Trial',v:'trial'},{l:'📅 Classes',v:'classes'},{l:'📍 Location',v:'location'}]);return}
+  bot('I can help with that! Choose:',[ {l:'💳 Membership',v:'membership'},{l:'🏃 Trial',v:'trial'},{l:'📅 Classes',v:'classes'},{l:'📍 Location',v:'location'}]);
+}
+const msgs=()=>document.getElementById('wmsgs'),qrRow=()=>document.getElementById('wqr');
+function bot(html,qr){const m=msgs();if(!m)return;const d=document.createElement('div');d.className='wmsg wbot';d.innerHTML=`<div class="wbub">${html}</div>`;m.appendChild(d);m.scrollTop=m.scrollHeight;
+  if(qr)setTimeout(()=>{const q=qrRow();if(!q)return;q.innerHTML='';qr.forEach(o=>{const b=document.createElement('button');b.className='wqbtn';b.textContent=o.l;b.onclick=()=>{q.innerHTML='';userMsg(o.l);setTimeout(()=>route(o.v),500)};q.appendChild(b)})},300)}
+function userMsg(t){const m=msgs();if(!m)return;const d=document.createElement('div');d.className='wmsg wusr';d.innerHTML=`<div class="wbub">${esc(t)}</div>`;m.appendChild(d);m.scrollTop=m.scrollHeight}
+function route(v){if(flows[v])flows[v]()}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function setLang(l){lang=l;document.querySelectorAll('.wlbtn').forEach(b=>b.classList.toggle('wlact',b.dataset.l===l));const i=document.getElementById('winput');if(i)i.placeholder=S[l].ph}
+window.wSetLang=setLang;
+function build(){
+  const css=document.createElement('style');css.textContent=`
+#wbtn{position:fixed;bottom:24px;right:24px;z-index:800;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#E63946,#B02535);border:none;cursor:pointer;box-shadow:0 6px 22px rgba(230,57,70,.5);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;transition:transform .3s,box-shadow .3s}
+#wbtn:hover{transform:scale(1.08);box-shadow:0 10px 32px rgba(230,57,70,.6)}
+.wdot{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:#24D195;border:2px solid #0F0F1A;animation:wp 2.5s ease infinite}
+@keyframes wp{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+#wpanel{position:fixed;bottom:92px;right:24px;z-index:900;width:340px;max-width:calc(100vw - 28px);background:linear-gradient(145deg,#2a2a3c,#181828);border:1px solid rgba(255,255,255,.09);border-radius:20px;box-shadow:0 24px 64px rgba(0,0,0,.75);display:none;flex-direction:column;overflow:hidden}
+.whead{padding:14px 16px;background:linear-gradient(135deg,#E63946,#B02535);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.whead-l{display:flex;align-items:center;gap:10px}
+.wav{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.20);display:flex;align-items:center;justify-content:center;font-size:18px}
+.wtitle{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:#fff}
+.wsub{font-size:11px;color:rgba(255,255,255,.78)}
+.wcls{background:rgba(255,255,255,.15);border:none;color:#fff;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:background .2s}
+.wcls:hover{background:rgba(255,255,255,.28)}
+.wlbar{display:flex;gap:6px;padding:8px 12px;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.wlbtn{flex:1;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:rgba(242,242,248,.50);font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all .2s}
+.wlbtn.wlact{background:rgba(230,57,70,.18);border-color:rgba(230,57,70,.45);color:#E63946}
+#wmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;max-height:310px;min-height:150px;scrollbar-width:thin}
+.wmsg{display:flex}.wbot{flex-direction:row}.wusr{flex-direction:row-reverse}
+.wbub{padding:10px 14px;font-size:13px;line-height:1.6;max-width:88%;font-family:'Nunito',sans-serif}
+.wbot .wbub{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:14px 14px 14px 4px;color:#F4F4F8}
+.wusr .wbub{background:linear-gradient(135deg,#E63946,#B02535);color:#fff;border-radius:14px 14px 4px 14px}
+#wqr{display:flex;flex-wrap:wrap;gap:7px;padding:8px 12px 0;flex-shrink:0}
+.wqbtn{padding:7px 13px;border-radius:9999px;border:1.5px solid rgba(230,57,70,.35);background:rgba(230,57,70,.08);color:#E63946;font-family:'Poppins',sans-serif;font-size:11px;font-weight:500;cursor:pointer;transition:all .22s}
+.wqbtn:hover{background:rgba(230,57,70,.22);border-color:rgba(230,57,70,.6)}
+.winp-row{display:flex;gap:8px;padding:10px 12px;background:rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.06);flex-shrink:0}
+#winput{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:9px 14px;color:#F4F4F8;font-family:'Nunito',sans-serif;font-size:13px;outline:none;transition:border-color .22s}
+#winput:focus{border-color:rgba(230,57,70,.48)}
+#winput::placeholder{color:rgba(104,104,160,.6)}
+#wsend{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#E63946,#B02535);border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+#wsend:hover{transform:scale(1.08)}
+.wfoot{text-align:center;padding:8px;font-family:'Poppins',sans-serif;font-size:10px;color:rgba(104,104,160,.4);border-top:1px solid rgba(255,255,255,.04);flex-shrink:0}
+@media(max-width:400px){#wpanel{right:10px;left:10px;width:auto}}`;
+  document.head.appendChild(css);
+  const btn=document.createElement('button');btn.id='wbtn';btn.setAttribute('aria-label','Chat with FORGE AI');btn.innerHTML='🤖<span class="wdot"></span>';document.body.appendChild(btn);
+  const panel=document.createElement('div');panel.id='wpanel';
+  panel.innerHTML=`<div class="whead"><div class="whead-l"><div class="wav">🤖</div><div><div class="wtitle">FORGE AI</div><div class="wsub">Iron Forge Assistant · Online</div></div></div><button class="wcls" id="wcls">✕</button></div>
+<div class="wlbar"><button class="wlbtn wlact" data-l="en" onclick="wSetLang('en')">🇬🇧 English</button><button class="wlbtn" data-l="hi" onclick="wSetLang('hi')">🇮🇳 हिन्दी</button></div>
+<div id="wmsgs"></div><div id="wqr"></div>
+<div class="winp-row"><input id="winput" type="text" placeholder="${S.en.ph}" autocomplete="off" maxlength="400"><button id="wsend">➤</button></div>
+<div class="wfoot">FORGE AI · Powered by CrossCloudAI</div>`;
+  document.body.appendChild(panel);
+  let open=false;
+  function openP(){panel.style.display='flex';open=true;btn.querySelector('.wdot').style.display='none';if(!msgs().children.length)setTimeout(()=>bot(S[lang].greet,[{l:'💳 Membership',v:'membership'},{l:'🏃 Free Trial',v:'trial'},{l:'📅 Classes',v:'classes'},{l:'📍 Location',v:'location'}]),400)}
+  function closeP(){panel.style.display='none';open=false}
+  btn.addEventListener('click',()=>open?closeP():openP());
+  document.getElementById('wcls').addEventListener('click',closeP);
+  function send(){const i=document.getElementById('winput'),t=i.value.trim();if(!t)return;i.value='';const q=qrRow();if(q)q.innerHTML='';userMsg(t);setTimeout(()=>cap.on?nextCap(t):routeText(t),500)}
+  document.getElementById('wsend').addEventListener('click',send);
+  document.getElementById('winput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner Login | Iron Forge Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Poppins',sans-serif;background:#06060A;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;position:relative;overflow:hidden}
+body::before{content:'';position:fixed;top:-20%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(230,57,70,.12),transparent 65%);pointer-events:none}
+body::after{content:'';position:fixed;bottom:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,53,.07),transparent 65%);pointer-events:none}
+.card{width:100%;max-width:440px;background:linear-gradient(160deg,#14142A,#1D1D2E);border:1px solid rgba(255,255,255,.09);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 28px 72px rgba(0,0,0,.7);padding:48px 40px;position:relative;z-index:1;animation:cardIn .5s cubic-bezier(.23,1,.32,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.card::before{content:'';position:absolute;top:0;left:40px;right:40px;height:2px;background:linear-gradient(90deg,transparent,#E63946,transparent);border-radius:0 0 2px 2px}
+.logo-mark{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:15px;background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.3);font-size:26px;margin:0 auto 16px}
+.logo-text{font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;letter-spacing:.07em;color:#F2F2F8;text-align:center;display:block}
+.logo-text span{color:#E63946}
+.logo-sub{display:block;font-size:11px;color:rgba(242,242,248,.3);letter-spacing:.1em;text-transform:uppercase;text-align:center;margin-top:4px;margin-bottom:32px}
+h1{font-family:'Oswald',sans-serif;font-size:21px;font-weight:600;color:#F2F2F8;margin-bottom:6px}
+.sub{font-size:13px;color:rgba(242,242,248,.4);margin-bottom:28px;line-height:1.5}
+.fg{margin-bottom:18px}
+.fg label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(242,242,248,.4);margin-bottom:8px}
+.inp-wrap{position:relative}
+.inp-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:rgba(242,242,248,.2);font-size:14px;pointer-events:none}
+input[type=text],input[type=password]{width:100%;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:13px 42px 13px 42px;color:#F2F2F8;font-family:'Poppins',sans-serif;font-size:14px;outline:none;transition:border-color .22s,box-shadow .22s}
+input:focus{border-color:rgba(230,57,70,.55);box-shadow:0 0 0 3px rgba(230,57,70,.12)}
+input::placeholder{color:rgba(242,242,248,.2)}
+.eye{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(242,242,248,.25);cursor:pointer;font-size:14px;padding:4px;transition:color .2s}
+.eye:hover{color:rgba(242,242,248,.6)}
+.err{display:none;align-items:center;gap:10px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.28);border-radius:9px;padding:11px 15px;font-size:13px;color:#E63946;margin-bottom:18px}
+.err.show{display:flex}
+.sbtn{width:100%;padding:14px;border-radius:11px;border:none;cursor:pointer;background:linear-gradient(135deg,#E63946,#B02535);color:#fff;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;letter-spacing:.03em;box-shadow:0 4px 18px rgba(230,57,70,.38);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.sbtn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(230,57,70,.48)}
+.sbtn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading .spin{display:block}.loading .btn-txt{display:none}
+.note{text-align:center;margin-top:26px;font-size:12px;color:rgba(242,242,248,.2);line-height:1.6}
+.note a{color:rgba(230,57,70,.55);text-decoration:none}.note a:hover{color:#E63946}
+.back{position:fixed;top:22px;left:22px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:rgba(242,242,248,.3);text-decoration:none;transition:color .2s}
+.back:hover{color:rgba(242,242,248,.65)}
+</style>
+</head>
+<body>
+<a href="index.html" class="back">&#8592; Back to site</a>
+<div class="card">
+  <div class="logo-mark">&#127947;</div>
+  <span class="logo-text">IRON<span>FORGE</span></span>
+  <span class="logo-sub">Owner &amp; Admin Panel</span>
+  <h1>Welcome back</h1>
+  <p class="sub">Sign in to manage leads, bookings, members and branding.</p>
+  <div class="err" id="err"><span>&#9888;</span><span id="err-msg">Invalid username or password.</span></div>
+  <form id="lform" novalidate>
+    <input type="hidden" name="csrf_token" id="csrf" value="">
+    <div class="fg">
+      <label for="uname">Username</label>
+      <div class="inp-wrap">
+        <span class="inp-icon">&#128100;</span>
+        <input type="text" id="uname" name="username" autocomplete="username" required maxlength="60" placeholder="Enter your username">
+      </div>
+    </div>
+    <div class="fg">
+      <label for="pw">Password</label>
+      <div class="inp-wrap">
+        <span class="inp-icon">&#128274;</span>
+        <input type="password" id="pw" name="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password">
+        <button type="button" class="eye" id="eye-btn" aria-label="Toggle password">&#128065;</button>
+      </div>
+    </div>
+    <button type="submit" class="sbtn" id="sbtn">
+      <div class="spin"></div>
+      <span class="btn-txt">&#128274; Sign In to Admin Panel</span>
+    </button>
+  </form>
+  <p class="note">Authorised personnel only. All attempts are logged.<br>
+  <a href="#" id="forgotLink" style="color:rgba(230,57,70,.7)">Forgot password?</a> &nbsp;·&nbsp; Issues? <a href="mailto:support@crosscloudai.com">Contact CrossCloudAI</a></p>
+</div>
+<script src="assets/js/demo-mode.js"></script>
+<script>
+// Eye toggle
+document.getElementById('eye-btn').addEventListener('click',()=>{
+  const p=document.getElementById('pw'),e=document.getElementById('eye-btn');
+  if(p.type==='password'){p.type='text';e.innerHTML='&#128374;';}
+  else{p.type='password';e.innerHTML='&#128065;';}
+});
+// Fetch CSRF
+if (!window.DEMO_MODE) {
+  fetch('backend/chat_proxy.php?action=token').then(r=>r.json()).then(d=>{if(d.csrf_token)document.getElementById('csrf').value=d.csrf_token;}).catch(()=>{});
+}
+// Eye toggle already bound above; forgot-password demo notice
+document.getElementById('forgotLink').addEventListener('click',e=>{
+  e.preventDefault();
+  const err=document.getElementById('err'),errMsg=document.getElementById('err-msg');
+  errMsg.textContent='This is a design preview — password reset is disabled in the demo.';
+  err.classList.add('show');
+});
+// Submit
+document.getElementById('lform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('sbtn'),err=document.getElementById('err'),errMsg=document.getElementById('err-msg');
+  const uname=document.getElementById('uname').value.trim(),pw=document.getElementById('pw').value;
+  if(!uname||!pw){errMsg.textContent='Please enter both username and password.';err.classList.add('show');return;}
+  // DEMO MODE: no backend on GitHub Pages, show a friendly preview notice
+  if(window.DEMO_MODE){
+    errMsg.textContent='This is a design preview — admin sign-in is disabled in the demo.';
+    err.classList.add('show');
+    return;
+  }
+  const csrf=document.getElementById('csrf').value;
+  btn.classList.add('loading');btn.disabled=true;err.classList.remove('show');
+  try{
+    const fd=new FormData();fd.append('username',uname);fd.append('password',pw);fd.append('csrf_token',csrf);
+    const resp=await fetch('admin/index.php',{method:'POST',body:fd,redirect:'follow'});
+    if(resp.url&&resp.url.includes('dashboard.php')){window.location.href=resp.url;return;}
+    const html=await resp.text();
+    if(html.includes('Invalid credentials')||html.includes('Too many')){errMsg.textContent='Invalid username or password.';err.classList.add('show');}
+    else if(resp.url&&resp.url.includes('admin/')){window.location.href=resp.url;}
+    else{window.location.href='admin/index.php';}
+  }catch{window.location.href='admin/index.php';}
+  finally{btn.classList.remove('loading');btn.disabled=false;}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /backend/
+Disallow: /logs/
+Disallow: /*.env$
+Disallow: /*.sql$
+
+Sitemap: https://ironforge.in/sitemap.xml
